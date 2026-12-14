@@ -1,6 +1,6 @@
 """Receive Camly webhooks with the standard library only, and check each signature.
 
-    pip install git+https://github.com/o-messai/camly-python
+    pip install camly
     export CAMLY_WEBHOOK_SECRET=whsec_...     # shown once when you create the endpoint
     python receiver.py                        # listens on :8080; put it behind HTTPS
 """

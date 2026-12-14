@@ -4,7 +4,7 @@ Lights a relay on GPIO 17 when the answer is yes twice in a row (one odd picture
 switches anything). Works with any agent: a parcel on the doormat, a full bin, an open gate.
 
     sudo apt install -y rpicam-apps python3-gpiozero
-    pip install git+https://github.com/o-messai/camly-python
+    pip install camly
     export CAMLY_API_KEY=cmly_sk_test_...     # a Run only key; a test key while you build
     export CAMLY_AGENT=agt_...                # create the agent in the console or with camly.agents.create
     python3 doormat_watch.py

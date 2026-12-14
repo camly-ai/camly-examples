@@ -5,7 +5,7 @@ Camly agent about it, and switches a relay on GPIO 17 after two yes in a row.
 
 ```bash
 sudo apt install -y rpicam-apps python3-gpiozero
-pip install git+https://github.com/o-messai/camly-python
+pip install camly
 export CAMLY_API_KEY=cmly_sk_test_...   # a Run only key
 export CAMLY_AGENT=agt_...              # your agent, from the console
 python3 doormat_watch.py

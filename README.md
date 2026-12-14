@@ -29,8 +29,8 @@ sh quickstart/check.sh exit.jpg
 
 ## Libraries
 
-- Python: `pip install git+https://github.com/o-messai/camly-python`
-- JavaScript: `npm install github:o-messai/camly-js`
+- Python: `pip install camly`
+- JavaScript: `npm install camly-ai`
 
 Both have no dependencies, retry rate limits, and check webhook signatures.
 

@@ -1,6 +1,6 @@
 """One question about one picture.
 
-    pip install git+https://github.com/o-messai/camly-python
+    pip install camly
     export CAMLY_API_KEY=cmly_sk_test_...
     python check.py exit.jpg "Is the marked fire exit blocked?"
 """

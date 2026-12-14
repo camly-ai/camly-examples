@@ -1,8 +1,8 @@
 // Receive Camly webhooks with node:http only, and check each signature.
-//   npm install github:o-messai/camly-js
+//   npm install camly-ai
 //   CAMLY_WEBHOOK_SECRET=whsec_... node receiver.mjs    (listens on :8080; put it behind HTTPS)
 import { createServer } from 'node:http';
-import { verifyWebhook } from 'camly';
+import { verifyWebhook } from 'camly-ai';
 
 const secret = process.env.CAMLY_WEBHOOK_SECRET;
 

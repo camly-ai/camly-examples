@@ -1,7 +1,7 @@
 // One question about one picture.
-//   npm install github:o-messai/camly-js
+//   npm install camly-ai
 //   CAMLY_API_KEY=cmly_sk_test_... node check.mjs exit.jpg "Is the marked fire exit blocked?"
-import { Camly } from 'camly';
+import { Camly } from 'camly-ai';
 
 const [image = 'exit.jpg', question = 'Is the marked fire exit blocked?'] = process.argv.slice(2);
 const run = await new Camly().check(image, question);
