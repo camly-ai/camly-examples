@@ -1,31 +1,43 @@
 # Camly examples
 
-Give a camera, a board or a script eyes: send a picture, ask a question in plain words,
-get a structured answer back. These examples use the [Camly API](https://camly.ai/api).
+Camly turns cameras into agents you program in plain words. Ask a camera what happened in
+the last hours, leave it watching and get called back with the evidence when it happens,
+or ask one question about one picture. These examples use the [Camly API](https://camly.ai/api).
 
 | Folder | What it does |
 |---|---|
+| [`lookback/`](lookback) | Search a camera's past hours with one question: the best matches, with their pictures |
+| [`monitor/`](monitor) | Leave a camera watching: incidents open and close by themselves, with the evidence picture |
+| [`webhooks/`](webhooks) | Receive those incidents on your server, with the signature checked (Python and Node) |
 | [`quickstart/`](quickstart) | One question about one picture, in curl, Python and JavaScript |
 | [`raspberry-pi/`](raspberry-pi) | A Pi with its camera module checks a scene every five minutes and switches a relay |
 | [`esp32-cam/`](esp32-cam) | An AI-Thinker ESP32-CAM sends a picture every five minutes and lights its LED on a yes |
-| [`webhooks/`](webhooks) | Receive incidents from a monitor, with the signature checked (Python and Node) |
 
 ## Start in two minutes
 
 1. Sign up at [platform.camly.ai](https://platform.camly.ai). Every new organisation gets
    €5 of trial credit, no card.
-2. Create a key on the Keys page. A `cmly_sk_test_...` key answers without charging, while you build.
-3. Run the quick start:
+2. Create a key on the Keys page. A `cmly_sk_test_...` key answers without charging, and gives
+   you simulated cameras, so the look-back and monitor examples run with no camera at all.
+3. Leave a camera watching:
 
 ```bash
+pip install camly
 export CAMLY_API_KEY=cmly_sk_test_...
-sh quickstart/check.sh exit.jpg
+python monitor/monitor.py
 ```
 
-```json
-{"id": "run_...", "type": "event", "result": {"flagged": true, "confidence": 0.93,
- "description": "Two pallets stand in front of the fire exit door."}, "...": "..."}
+```text
+monitor mon_... active
+pictures: clear clear flagged flagged flagged flagged clear clear
+incident closed: Test mode: deterministic answer, no model was called. (peak ..., opened ..., closed ...)
 ```
+
+A test key answers from a script and calls no model. A live key (`cmly_sk_live_...`) gives the
+real answer, such as "Two pallets stand in front of the fire exit door."
+
+4. Ask a camera about the past: `python lookback/lookback.py`, or with one of your cameras
+   behind the [Camly Bridge](https://camly.ai/download): `python lookback/lookback.py cam_...`.
 
 ## Libraries
 
